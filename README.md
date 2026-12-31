@@ -1,0 +1,38 @@
+# The I Ching and Algorithmic Thinking
+
+*From Discrete Mathematics and Quantum Physics to the Philosophy of HCLM*
+
+**[Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran)**  
+Author’s manuscript · Version 1.0 · 31 December 2026 · English · 117 PDF pages
+
+[Read the book](The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf) · [Download the PDF](https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/raw/refs/heads/master/The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf) · [Citation](CITATION.cff)
+
+## What can a shorter description leave out?
+
+An AI service has passed its technical tests. The release report still says “ready”, although permission to deploy applied to an earlier version. Which piece of information did the report lose, and how could a reader have noticed?
+
+The six lines of an *I Ching* hexagram give 64 configurations. This small example lets the reader trace every state through a transformation and see exactly when two different decisions become indistinguishable. The book follows the same question through noisy observations, quantum measurements, learning under constraints and the responsibilities of the people who set those constraints.
+
+## A guide to the book
+
+| Chapters | Starting question |
+| --- | --- |
+| 1–3 | Which distinctions must a summary retain for a decision or a sequence of decisions? |
+| 4 | How does the choice of measurement affect the distinctions we can observe? |
+| 5–6 | When can a learning system change while respecting a commitment, and who can revise that commitment? |
+| 7–9 | When is another observation worth the wait? How can universities and research teams tell whether an assisted result is understood? |
+| 10 and Appendix A | What follows from the analysis? Test the arguments in 27 exercises with worked solutions. |
+
+The historical discussion draws on Chinese texts and Vietnamese thought of the Trần period. The mathematical chapters define their own models. In particular, chapter 4 uses the hexagrams to index basis states. It makes no historical claim about the discovery of quantum physics.
+
+## Related research
+
+In [Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940), I study which changes to a learned representation are feasible under task and risk constraints. In [Task-Relative Intelligence Theory](https://github.com/kimphuctran/task-relative-intelligence), I ask what evidence is sufficient to choose a policy for a particular decision. The [interactive example](https://kimphuctran.github.io/task-relative-intelligence/) compares the mistakes of two inspectors on the same items.
+
+## Citation
+
+Tran, K. P. (2026). *The I Ching and Algorithmic Thinking: From Discrete Mathematics and Quantum Physics to the Philosophy of HCLM* (Version 1.0). Author’s manuscript. https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking
+
+For a passage, give the chapter or section and the page number printed in the book. The [SHA-256 checksum](SHA256SUMS) identifies the PDF in this edition.
+
+© 2026 Kim Phuc Tran. All rights reserved.
