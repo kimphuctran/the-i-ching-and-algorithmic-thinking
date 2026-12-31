@@ -116,3 +116,12 @@ footer{padding:0 0 30px;flex-wrap:wrap}
 #jump{display:none}
 @media(max-width:880px){#jump{display:block;margin-right:auto}.actions{width:100%;gap:7px;flex-wrap:wrap}}
 @media(max-width:390px){.actions .link{font-size:12px;padding:3px}.big{font-size:20px}}
+
+.aims{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;border-block:1px solid var(--line);margin:0 0 20px;padding:14px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.aims>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.aims dt{font-weight:700;color:var(--sea);margin-bottom:4px}
+.aims dd{margin:0}
+.aims details{background:none;border:0;box-shadow:none;padding:0;margin:6px 0 0;overflow:visible}
+.aims summary{font-size:14px;font-weight:600;color:var(--sea);padding:3px 0;cursor:pointer}
+.aims p{margin-top:5px}
+@media(max-width:800px){.aims{grid-template-columns:1fr;gap:10px;padding:12px 0;margin-bottom:14px}.aims>div+div{padding:0;border:0}.aims dt{margin:0 5px 0 0}.aims dt,.aims dd{display:inline}.aims details{margin-top:3px}}

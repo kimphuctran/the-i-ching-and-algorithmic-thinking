@@ -77,6 +77,7 @@ function six(){
 }
 
 function render(){
+ for(let i=0;i<4;i++)$('aimText'+i).textContent=t('aim'+page+'_'+i);
  const i=M.number(n),entry=names[i-1];
  $('tabs').innerHTML=list('tabs').map((s,j)=>button('go'+j,`<b>0${j+1}</b> ${s}`,`aria-pressed="${page===j}"`)).join('');
  $('chapter').textContent=list('chapter')[page]+'   /   '+list('tabs')[page];
