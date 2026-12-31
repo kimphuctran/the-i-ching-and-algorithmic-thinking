@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this version of the author's manuscript when referring to the book."
+title: "The I Ching and Algorithmic Thinking: From Discrete Mathematics and Quantum Physics to the Philosophy of HCLM"
+authors:
+  - family-names: Tran
+    given-names: Kim Phuc
+preferred-citation:
+  type: book
+  title: "The I Ching and Algorithmic Thinking: From Discrete Mathematics and Quantum Physics to the Philosophy of HCLM"
+  authors:
+    - family-names: Tran
+      given-names: Kim Phuc
+  year: 2026
+  edition: "Author's manuscript, version 1.0"
+  url: "https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking"
+version: "1.0"
+date-released: 2026-12-31
+url: "https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking"
