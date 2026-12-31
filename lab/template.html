@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The I Ching and Algorithmic Thinking · Kim Phuc Tran</title>
+<meta name="author" content="Kim Phuc Tran">
+<meta name="description" content="Explore 64 hexagrams, test AI decisions under information loss and check the risk of a learning step in HCLM. EN, FR, NL, VI.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="https://sites.google.com/view/kim-phuc-tran"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="6" fill="#b9482a"/><path d="M7 10h22M7 18h9m4 0h9M7 26h22" stroke="#fff9ee" stroke-width="4"/></svg>Kim Phuc Tran</a>
+<div class="links"><a data-k="book" href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/blob/master/The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf" target="_blank" rel="noopener"></a><a href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/tree/master/lab" target="_blank" rel="noopener">GitHub ↗</a>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="vi">Tiếng Việt</option></select></div></nav></header>
+<main><div class="hero"><div class="wrap">
+<svg class="scape" viewBox="0 0 540 175" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="wash" x1="0" x2="0" y2="1"><stop stop-color="#557e71"/><stop offset="1" stop-color="#c5cfc0"/></linearGradient></defs>
+<circle cx="380" cy="68" r="44" fill="#d6623a" opacity=".92"/>
+<g id="ranges"></g>
+<path d="M301 46q6 -1 9 4q1 -5 7 -6M276 65q5 0 7 3q1 -4 5 -5M327 36q5 0 6 3q2 -4 6 -4" stroke="#365c54" stroke-width="1.6" fill="none"/></svg>
+<div class="kicker" data-k="kicker"></div><h1 data-k="title"></h1><p data-k="lead"></p></div></div>
+<div class="wrap">
+<div class="toolbar"><div class="tabs" id="tabs"></div><div class="actions"><button id="jump" class="link" data-k="atlas"></button><button id="restart" class="link" data-k="reset"></button><button id="share" class="link" data-k="share"></button></div></div>
+<div class="layout">
+<aside class="card atlas" id="atlas">
+<div class="row"><h2 data-k="atlas"></h2><button class="link" id="random" data-k="random"></button></div>
+<div class="row filters"><label class="search"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M12 12l6 6"/></svg><input id="find" type="search" autocomplete="off"></label>
+<select id="sort"></select></div>
+<div id="matrix"></div>
+<div class="row legend"><span data-k="legend"></span><span id="matches" aria-live="polite"></span></div>
+</aside>
+<section class="card stage" id="stage">
+<div class="identity"><div><div class="eyebrow" id="chapter"></div><h2 id="name"></h2><p id="pinyin"></p></div>
+<div class="arrows"><button id="prev">←</button><button id="next">→</button></div></div>
+<div id="panel"></div>
+</section>
+</div>
+<details id="guide"><summary data-k="guide"></summary><div id="notes"></div></details>
+<footer><span>© 2026 Kim Phuc Tran</span><a id="catalog" href="https://kimphuctran.github.io/public-investment-lab/experiments/" data-k="catalog"></a><a href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking#citation" data-k="cite"></a></footer>
+</div>
+</main><div id="toast" role="status"></div>
+<script>/*MODEL*/</script>
+<script>/*DATA*/
+/*APP*/</script></body></html>

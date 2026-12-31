@@ -7,6 +7,14 @@ Author’s manuscript · Version 1.0 · 31 December 2026 · English · 117 PDF p
 
 [Read the book](The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf) · [Download the PDF](https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/raw/refs/heads/master/The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf) · [Citation](CITATION.cff)
 
+## Explore all 64 hexagrams
+
+[English](https://kimphuctran.github.io/book-labs/i-ching/?lang=en) · [Français](https://kimphuctran.github.io/book-labs/i-ching/?lang=fr) · [Nederlands](https://kimphuctran.github.io/book-labs/i-ching/?lang=nl) · [Tiếng Việt](https://kimphuctran.github.io/book-labs/i-ching/?lang=vi) · [Source and offline copy](lab/)
+
+Flip the top line of 43. Compare the resulting state with the original after a report drops the outer lines. Then adjust the size of an HCLM update and test its actual risk against a human-defined limit.
+
+[![Interactive lab with 64 hexagrams and the six readiness conditions](lab/preview.webp)](https://kimphuctran.github.io/book-labs/i-ching/)
+
 ## What can a shorter description leave out?
 
 An AI service has passed its technical tests. The release report still says “ready”, although permission to deploy applied to an earlier version. Which piece of information did the report lose, and how could a reader have noticed?

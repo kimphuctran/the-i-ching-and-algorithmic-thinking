@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The I Ching and Algorithmic Thinking · Kim Phuc Tran</title>
+<meta name="author" content="Kim Phuc Tran">
+<meta name="description" content="Explore 64 hexagrams, test AI decisions under information loss and check the risk of a learning step in HCLM. EN, FR, NL, VI.">
+<style>*{box-sizing:border-box}
+:root{--ink:#172f30;--muted:#526862;--sea:#0e6258;--line:#d6ded4;--red:#ad3e22;--pale:#eaf2eb;--paper:#fffefa;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:#f6f5ee;color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--sea);text-underline-offset:3px}
+a:hover,.link:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--line);border-radius:8px;background:var(--paper);font-weight:600;padding:8px 13px;font-size:14px}
+button:hover,select:hover{border-color:var(--sea);background:var(--pale)}
+:focus-visible{outline:3px solid #d18b2e;outline-offset:2px}
+.wrap{width:min(1190px,93%);margin:auto}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+nav,.links,.row,.toolbar,.brand,.tabs,.actions,.identity,.arrows,footer,.line,.controls,.search,.inline{display:flex;align-items:center;gap:12px}
+nav,.row,.toolbar,.identity,footer{justify-content:space-between}
+nav{min-height:64px;gap:8px}
+nav a,.link,.tabs button{color:var(--sea);text-decoration:none;font-size:14px;font-weight:600}
+.brand{font:600 22px var(--serif);color:var(--ink);letter-spacing:-.4px}
+.links{gap:25px}
+select,.search{border:1px solid #c8d2c9;background:var(--paper);border-radius:8px;padding:8px 10px;font-size:14px}
+.hero{background:linear-gradient(110deg,#f6f2e6,#eeeee2);overflow:hidden;border-bottom:1px solid #e6e2d6}
+.hero .wrap{position:relative;padding:26px 0 25px}
+.scape{position:absolute;height:100%;right:-6%;bottom:0;max-width:49%;pointer-events:none}
+.kicker,.eyebrow{font-size:11px;letter-spacing:1.75px;font-weight:750;text-transform:uppercase;color:var(--red)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.032em}
+h1{font-size:clamp(34px,3.8vw,52px);margin:7px 0 9px;position:relative;max-width:75%}
+.hero p{position:relative;font-size:16px;max-width:67%;color:#38514b}
+.toolbar{margin:17px 0;flex-wrap:wrap}
+.tabs{gap:5px}
+.tabs button,.link{background:none;border:0}
+.tabs button{padding:10px 15px;border-radius:20px;display:flex;gap:9px;align-items:center}
+.tabs b{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85}
+.tabs button:hover{background:#e8ebe1}
+.tabs button[aria-pressed=true],button.strong,.controls button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+.link{padding:4px;font-size:14px}
+.actions{gap:18px}
+.layout{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.12fr);gap:20px;align-items:start}
+.card,details{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 7px #263b3210}
+.card{padding:23px}
+h2{font-size:29px}
+h3{font-size:17px;margin-bottom:6px;line-height:1.31}
+.filters{margin:16px 0;gap:8px}
+.filters select{max-width:51%}
+.search{flex:1;min-width:0;padding:7px 9px;gap:6px}
+.search svg{stroke:var(--muted);stroke-width:1.8;fill:none;flex:none}
+.search input{width:100%;outline:none;border:none;background:none;font-size:14px}
+.search:focus-within{outline:2px solid var(--sea)}
+#matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.tile{display:grid;justify-items:center;align-content:center;gap:4px;padding:4px 1px;border-radius:7px;min-height:54px;aspect-ratio:1/1.04;font-size:11px;font-weight:500;line-height:1;width:100%;color:#4b615c;border-color:#e3e7df;font-variant-numeric:tabular-nums}
+.tile[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+.tile[aria-pressed=true] .hex{color:#fffce9}
+.tile[hidden]{display:none}
+.hex{display:inline-grid;width:59%;max-width:34px;gap:2px;color:#213e3b}
+.hex i,.bar{height:3px;background:currentColor;border-radius:.5px}
+.hex i.broken,.bar.broken{background:linear-gradient(to right,currentColor 42%,transparent 42%,transparent 58%,currentColor 58%)}
+.legend,#pinyin,.small,.muted,footer{font-size:13px;color:var(--muted)}
+.legend{margin-top:13px;gap:6px;flex-wrap:wrap}
+.identity{padding-bottom:17px;border-bottom:1px solid var(--line)}
+#name{font-size:clamp(26px,2.45vw,36px);margin:6px 0;overflow-wrap:anywhere}
+#name span{color:var(--red);font-family:serif;margin-right:8px}
+#pinyin{font-size:14px}
+.arrows{gap:6px}
+.arrows button{font-size:19px;line-height:1;width:36px;height:36px;padding:0;border-radius:50%}
+#panel{margin-top:17px}
+#panel p{margin:6px 0}
+#panel .desc{font-size:14px;color:var(--muted)}
+.lines{display:grid;gap:5px;margin:12px 0}
+.line{width:100%;font-size:15px;background:#f5f6ef;text-align:left;padding:9px 13px;border:1px solid transparent;gap:15px;min-height:44px}
+.line:hover{border-color:var(--sea)}
+.line .bar{width:24%;height:11px;color:var(--sea);flex:none}
+.line .bar.broken{color:var(--red)}
+.line .num{font-size:13px;color:var(--muted);font-weight:500}
+.line .value{margin-left:auto;border-radius:50%;background:#dfebe2;color:#19574d;text-align:center;min-width:23px;font-size:13px;line-height:23px}
+.line.off .value{color:var(--red);background:#f9e3d6}
+.inline,.controls{flex-wrap:wrap;gap:6px;margin:12px 0}
+.controls button{font-size:13px;padding:7px 10px}
+.feedback{border-left:3px solid var(--sea);background:var(--pale);border-radius:2px 9px 9px 2px;padding:11px 15px;margin-top:12px;font-size:14px}
+.feedback.warn{background:#fcf1e6;border-color:var(--red)}
+.feedback b{color:#145c52}
+.warn b,.bad{color:var(--red)}
+.feedback p:last-child{margin-bottom:0!important}
+.code,.big{font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,monospace;letter-spacing:.07em;color:var(--sea)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mini button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:94px;flex:1;padding:8px;font-size:13px}
+.mini button[aria-pressed=true]{background:var(--pale);border-color:var(--sea)}
+.mini .hex{width:25px}
+.mini small{display:block;color:var(--muted)}
+.big{font:500 24px var(--serif)}
+.stats{display:flex;gap:10px;justify-content:space-between;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
+.stats div{flex:1}
+.stats div+div{border-left:1px solid var(--line);padding-left:12px}
+.stats small{display:block;font-size:13px;color:var(--muted)}
+.stats strong{color:var(--sea);font-size:21px}
+input[type=range]{accent-color:var(--sea);cursor:pointer;width:100%;margin:12px 0 5px}
+output{color:var(--sea);font-weight:bold;font-variant-numeric:tabular-nums}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+th:first-child{text-align:left}
+.plot{width:100%;display:block;max-height:195px}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;margin:4px 0 10px}
+.key span:before{content:'';display:inline-block;width:17px;background:var(--sea);height:3px;vertical-align:middle;margin-right:5px}
+.key span:nth-child(2):before{background:#597887}
+.key span:last-child:before{background:var(--red)}
+details{margin:20px 0;padding:17px 24px}
+summary{font-weight:600;color:var(--sea);cursor:pointer}
+#notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:15px;font-size:14px}
+#notes p{margin:5px 0}
+footer{padding:0 0 30px;flex-wrap:wrap}
+#toast:not(:empty){position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;max-width:90%;overflow-wrap:anywhere;z-index:5}
+@media(min-width:1000px){.atlas{position:sticky;top:10px}}
+@media(max-width:1050px){.layout{gap:12px}.card{padding:16px}.tile{min-height:48px}.hex{gap:1.5px}.line{gap:9px}.scape{opacity:.68}.tabs button{padding:8px 10px}}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.wrap{max-width:680px}.stage{grid-row:1}.atlas{grid-row:2}.toolbar{gap:7px}.actions{margin-left:auto}.hero p{max-width:85%}.scape{height:auto;opacity:.32}.tile{aspect-ratio:1.16/1}.links{gap:14px}#notes{grid-template-columns:1fr}.tabs{width:100%;justify-content:space-between}.arrows button{height:41px;width:41px}}
+@media(max-width:570px){nav{flex-wrap:wrap;padding:9px 0;gap:5px}.brand{font-size:18px;gap:7px}.brand svg{width:28px;height:28px}.links{gap:8px}.links a{font-size:12px}.links select{max-width:98px;padding:6px 3px}.hero .wrap{padding:16px 0}.hero p{font-size:14px;max-width:98%}.scape{opacity:.17;max-width:80%;right:-18%}h1{font-size:31px;max-width:100%}.tabs{gap:3px;align-items:stretch}.tabs button{flex:1;display:block;font-size:13px;border-radius:8px;padding:7px 3px}.tabs b{display:block;margin:0 auto 2px}.toolbar{margin:10px 0 6px}.link{font-size:13px}.line{padding:8px 7px;font-size:14px;gap:8px}.card{padding:14px}.tile{min-height:44px;font-size:10px;gap:3px}#matrix{gap:3px}.hex{width:72%;gap:2px}.hex i{height:2px}.stats{gap:6px}.stats strong{font-size:18px}.stats div+div{padding-left:5px}h2{font-size:24px}.row{flex-wrap:wrap;gap:5px}.filters{flex-wrap:nowrap}.filters select{font-size:13px}.arrows{gap:4px}.arrows button{width:34px;height:34px}.eyebrow{letter-spacing:1px}.identity{gap:5px}.brand{margin:auto}.links{width:100%;justify-content:space-between}.kicker{letter-spacing:1px}.inline button{font-size:13px;padding:8px}.search input{font-size:13px}table{font-size:13px}th,td{padding:6px 2px}.hero{background:#f1eee0}}
+#jump{display:none}
+@media(max-width:880px){#jump{display:block;margin-right:auto}.actions{width:100%;gap:7px;flex-wrap:wrap}}
+@media(max-width:390px){.actions .link{font-size:12px;padding:3px}.big{font-size:20px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="https://sites.google.com/view/kim-phuc-tran"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="6" fill="#b9482a"/><path d="M7 10h22M7 18h9m4 0h9M7 26h22" stroke="#fff9ee" stroke-width="4"/></svg>Kim Phuc Tran</a>
+<div class="links"><a data-k="book" href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/blob/master/The_I_Ching_and_Algorithmic_Thinking_v1.0.pdf" target="_blank" rel="noopener"></a><a href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/tree/master/lab" target="_blank" rel="noopener">GitHub ↗</a>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="vi">Tiếng Việt</option></select></div></nav></header>
+<main><div class="hero"><div class="wrap">
+<svg class="scape" viewBox="0 0 540 175" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="wash" x1="0" x2="0" y2="1"><stop stop-color="#557e71"/><stop offset="1" stop-color="#c5cfc0"/></linearGradient></defs>
+<circle cx="380" cy="68" r="44" fill="#d6623a" opacity=".92"/>
+<g id="ranges"></g>
+<path d="M301 46q6 -1 9 4q1 -5 7 -6M276 65q5 0 7 3q1 -4 5 -5M327 36q5 0 6 3q2 -4 6 -4" stroke="#365c54" stroke-width="1.6" fill="none"/></svg>
+<div class="kicker" data-k="kicker"></div><h1 data-k="title"></h1><p data-k="lead"></p></div></div>
+<div class="wrap">
+<div class="toolbar"><div class="tabs" id="tabs"></div><div class="actions"><button id="jump" class="link" data-k="atlas"></button><button id="restart" class="link" data-k="reset"></button><button id="share" class="link" data-k="share"></button></div></div>
+<div class="layout">
+<aside class="card atlas" id="atlas">
+<div class="row"><h2 data-k="atlas"></h2><button class="link" id="random" data-k="random"></button></div>
+<div class="row filters"><label class="search"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M12 12l6 6"/></svg><input id="find" type="search" autocomplete="off"></label>
+<select id="sort"></select></div>
+<div id="matrix"></div>
+<div class="row legend"><span data-k="legend"></span><span id="matches" aria-live="polite"></span></div>
+</aside>
+<section class="card stage" id="stage">
+<div class="identity"><div><div class="eyebrow" id="chapter"></div><h2 id="name"></h2><p id="pinyin"></p></div>
+<div class="arrows"><button id="prev">←</button><button id="next">→</button></div></div>
+<div id="panel"></div>
+</section>
+</div>
+<details id="guide"><summary data-k="guide"></summary><div id="notes"></div></details>
+<footer><span>© 2026 Kim Phuc Tran</span><a id="catalog" href="https://kimphuctran.github.io/public-investment-lab/experiments/" data-k="catalog"></a><a href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking#citation" data-k="cite"></a></footer>
+</div>
+</main><div id="toast" role="status"></div>
+<script>/* Chapters 1–3 and 5 of The I Ching and Algorithmic Thinking (K. P. Tran).
+   Addresses are ordinary integers. Display strings start at the bottom line. */
+const Model=(()=>{
+  // Each position is a received number minus one. Its value is the binary address.
+  const addr = [63,0,17,34,23,58,2,16,55,59,7,56,61,47,4,8,25,38,3,48,41,37,32,1,57,39,33,30,18,45,28,14,60,15,40,5,53,43,20,10,35,49,31,62,24,6,26,22,29,46,9,36,52,11,13,44,54,27,50,19,51,12,21,42];
+  const bits=n=>Array.from({length:6},(_,i)=>(n>>i)&1).join('');
+  const number=n=>addr.indexOf(n)+1;
+  const transform=(n,map)=>map.reduce((a,j,i)=>a|(((n>>(j-1))&1)<<i),0);
+  const N=n=>transform(n,[2,3,4,3,4,5]);
+  const R=n=>transform(n,[6,5,4,3,2,1]);
+  const C=n=>63-n;
+  const rules=[[1,3],[2,4],[3,5],[4,5],[5,6]];
+  const conflicts=n=>rules.filter(([i,j])=>bits(n)[i-1]==='0'&&bits(n)[j-1]==='1');
+  const possible=n=>!conflicts(n).length;
+  const next=n=>possible(n)?[1,2,3,4,5,6].filter(i=>!(n&(1<<(i-1)))&&possible(n|(1<<(i-1)))):[];
+  const count=n=>bits(n).split('1').length-1;
+  const project=(n,k)=>[n,N(n),N(N(n))][k];
+  const group=(n,k)=>addr.filter(a=>project(a,k)===project(n,k));
+  const decide=(n,p)=>!possible(n)?'inconsistent':n!==63?'blocked':8*p<1?'release':8*p===1?'tie':'defer';
+  const H=z=>{const u=1/(1+Math.exp(-z));return -u*Math.log2(u)-(1-u)*Math.log2(1-u)};
+  function step(h,v){
+    const y=-.2+h*v;
+    const loss=.5*(.8*h-1)**2,risk=y**2,linear=.04-.4*h*v;
+    return {loss,risk,linear,entropy:H(y),pass:risk<=(v===-.1?.05:.04)+1e-12};
+  }
+  return {addr,bits,number,N,R,C,conflicts,possible,next,count,project,group,decide,H,step};
+})();
+if(typeof module!=='undefined')module.exports=Model;
+</script>
+<script>const names=[["乾","Qián","Creative force","Force créatrice","Scheppingskracht","Càn"],["坤","Kūn","Receptivity","Réceptivité","Ontvankelijkheid","Khôn"],["屯","Zhūn","A difficult beginning","Débuts difficiles","Een moeilijk begin","Truân"],["蒙","Méng","Inexperience","Inexpérience","Onervarenheid","Mông"],["需","Xū","Waiting","Attente","Wachten","Nhu"],["訟","Sòng","Conflict","Conflit","Conflict","Tụng"],["師","Shī","The army","L’armée","Het leger","Sư"],["比","Bǐ","Union","Union","Verbondenheid","Tỷ"],["小畜","Xiǎo Xù","Small restraint","La petite retenue","Kleine beteugeling","Tiểu Súc"],["履","Lǚ","Treading","La marche","Behoedzaam gaan","Lý"],["泰","Tài","Peace","Paix","Vrede","Thái"],["否","Pǐ","Stagnation","Stagnation","Stilstand","Bĩ"],["同人","Tóng Rén","Fellowship","Communauté","Gemeenschap","Đồng Nhân"],["大有","Dà Yǒu","Great possession","Grande possession","Groot bezit","Đại Hữu"],["謙","Qiān","Modesty","Modestie","Bescheidenheid","Khiêm"],["豫","Yù","Enthusiasm","Enthousiasme","Geestdrift","Dự"],["隨","Suí","Following","Suivre","Volgen","Tùy"],["蠱","Gǔ","Repairing decay","Remédier au déclin","Verval herstellen","Cổ"],["臨","Lín","Approach","Approche","Nadering","Lâm"],["觀","Guān","Contemplation","Contemplation","Beschouwing","Quán"],["噬嗑","Shì Kè","Biting through","Mordre à travers","Doorbijten","Phệ Hạp"],["賁","Bì","Adornment","Ornement","Versiering","Bí"],["剝","Bō","Stripping away","Dépouillement","Afbrokkeling","Bác"],["復","Fù","Return","Retour","Terugkeer","Phục"],["無妄","Wú Wàng","Innocence","Innocence","Onschuld","Vô Vọng"],["大畜","Dà Xù","Great restraint","La grande retenue","Grote beteugeling","Đại Súc"],["頤","Yí","Nourishment","Nourriture","Voeding","Di"],["大過","Dà Guò","Great excess","Grand excès","Grote overmaat","Đại Quá"],["坎","Kǎn","The abyss","L’abîme","De afgrond","Khảm"],["離","Lí","Clinging","Attachement","Hechting","Ly"],["咸","Xián","Influence","Influence","Invloed","Hàm"],["恆","Héng","Duration","Durée","Duur","Hằng"],["遯","Dùn","Retreat","Retraite","Terugtocht","Độn"],["大壯","Dà Zhuàng","Great power","Grande puissance","Grote kracht","Đại Tráng"],["晉","Jìn","Progress","Progrès","Vooruitgang","Tấn"],["明夷","Míng Yí","Darkening of the light","Lumière obscurcie","Verduistering van het licht","Minh Di"],["家人","Jiā Rén","The family","La famille","Het gezin","Gia Nhân"],["睽","Kuí","Opposition","Opposition","Tegenstelling","Khuê"],["蹇","Jiǎn","Obstruction","Obstacle","Hindernis","Kiển"],["解","Jiě","Release","Libération","Bevrijding","Giải"],["損","Sǔn","Decrease","Diminution","Afname","Tổn"],["益","Yì","Increase","Augmentation","Toename","Ích"],["夬","Guài","Breakthrough","Percée","Doorbraak","Quải"],["姤","Gòu","Encounter","Rencontre","Ontmoeting","Cấu"],["萃","Cuì","Gathering","Rassemblement","Samenkomst","Tụy"],["升","Shēng","Ascending","Ascension","Stijging","Thăng"],["困","Kùn","Exhaustion","Épuisement","Uitputting","Khốn"],["井","Jǐng","The well","Le puits","De put","Tỉnh"],["革","Gé","Revolution","Révolution","Omwenteling","Cách"],["鼎","Dǐng","The cauldron","Le chaudron","De ketel","Đỉnh"],["震","Zhèn","Thunder","Tonnerre","Donder","Chấn"],["艮","Gèn","Stillness","Immobilité","Stilte","Cấn"],["漸","Jiàn","Gradual progress","Progrès graduel","Geleidelijke vooruitgang","Tiệm"],["歸妹","Guī Mèi","The marrying maiden","La jeune mariée","Het huwende meisje","Quy Muội"],["豐","Fēng","Abundance","Abondance","Overvloed","Phong"],["旅","Lǚ","The traveller","Le voyageur","De reiziger","Lữ"],["巽","Xùn","Gentle wind","Vent doux","Zachte wind","Tốn"],["兌","Duì","Joy","Joie","Vreugde","Đoài"],["渙","Huàn","Dispersion","Dispersion","Verspreiding","Hoán"],["節","Jié","Limits","Limites","Begrenzing","Tiết"],["中孚","Zhōng Fú","Inner truth","Vérité intérieure","Innerlijke waarheid","Trung Phu"],["小過","Xiǎo Guò","Small excess","Petit excès","Kleine overmaat","Tiểu Quá"],["既濟","Jì Jì","After completion","Après l’accomplissement","Na de voltooiing","Ký Tế"],["未濟","Wèi Jì","Before completion","Avant l’accomplissement","Voor de voltooiing","Vị Tế"]],words={"book":["Book PDF ↗","Livre PDF ↗","Boek PDF ↗","Sách PDF ↗"],"title":["The I Ching and Algorithmic Thinking","Le Yi Jing et la pensée algorithmique","De I Tjing en algoritmisch denken","Kinh Dịch và tư duy thuật toán"],"kicker":["Interactive book lab   /   AI & HCLM","Laboratoire interactif   /   IA & HCLM","Interactief boeklab   /   AI & HCLM","Phòng thí nghiệm tương tác   /   AI & HCLM"],"lead":["What can a single line change about an AI decision? Explore all 64 hexagrams.","Que change un seul trait dans une décision d’IA ? Explorez les 64 hexagrammes.","Wat verandert één lijn aan een AI-beslissing? Verken alle 64 hexagrammen.","Một hào có thể thay đổi quyết định về AI ra sao? Hãy thử cả 64 quẻ."],"reset":["↺ Reset","↺ Réinitialiser","↺ Herstellen","↺ Đặt lại"],"share":["Copy link ↗","Copier le lien ↗","Link kopiëren ↗","Sao chép liên kết ↗"],"copied":["Link copied","Lien copié","Link gekopieerd","Đã sao chép liên kết"],"tabs":["Six lines/What AI loses/HCLM updates","Six traits/Pertes d’information/Mise à jour HCLM","Zes lijnen/Informatieverlies/HCLM-update","Sáu hào/AI bỏ sót gì?/Cập nhật HCLM"],"atlas":["64 hexagrams","64 hexagrammes","64 hexagrammen","64 quẻ"],"random":["Shuffle ↗","Au hasard ↗","Willekeurig ↗","Ngẫu nhiên ↗"],"find":["Name or number","Nom ou numéro","Naam of nummer","Tên hoặc số quẻ"],"sort":["King Wen order/Binary address/Feasible only (11)","Ordre du roi Wen/Adresse binaire/États possibles (11)","Volgorde van koning Wen/Binair adres/Haalbaar (11)","Thứ tự Văn Vương/Địa chỉ nhị phân/Đúng trình tự (11)"],"sortlabel":["Display order","Ordre d’affichage","Weergavevolgorde","Cách sắp xếp"],"legend":["Solid = 1   ·   Broken = 0   ·   Read upwards","Plein = 1   ·   Brisé = 0   ·   Lire de bas en haut","Heel = 1   ·   Gebroken = 0   ·   Lees omhoog","Liền = 1   ·   Đứt = 0   ·   Đọc từ dưới lên"],"none":["No match. Clear search","Aucun résultat. Effacer","Geen resultaat. Wissen","Không có kết quả. Xóa tìm kiếm"],"prev":["Previous hexagram","Hexagramme précédent","Vorig hexagram","Quẻ trước"],"next":["Next hexagram","Hexagramme suivant","Volgend hexagram","Quẻ sau"],"chapter":["Chapters 1–3/Chapters 2–3/Chapter 5","Chapitres 1 à 3/Chapitres 2 et 3/Chapitre 5","Hoofdstuk 1–3/Hoofdstuk 2–3/Hoofdstuk 5","Chương 1–3/Chương 2–3/Chương 5"],"line":["Line","Trait","Lijn","Hào"],"trigram":["Earth/Thunder/Water/Lake/Mountain/Fire/Wind/Heaven","Terre/Tonnerre/Eau/Lac/Montagne/Feu/Vent/Ciel","Aarde/Donder/Water/Meer/Berg/Vuur/Wind/Hemel","Khôn · Đất/Chấn · Sấm/Khảm · Nước/Đoài · Đầm/Cấn · Núi/Ly · Lửa/Tốn · Gió/Càn · Trời"],"lower":["Lower","En bas","Onder","Hạ"],"upper":["Upper","En haut","Boven","Thượng"],"address":["Address","Adresse","Adres","Địa chỉ"],"question":["Can this AI service go live?","Peut-on mettre cette IA en service ?","Mag deze AI in gebruik worden genomen?","Hệ thống AI này đã được phép triển khai chưa?"],"touch":["Flip any line. In this example, a solid line confirms one condition. Start at the bottom.","Inversez un trait. Dans cet exemple, un trait plein confirme une condition. Commencez en bas.","Wissel een lijn. Een hele lijn bevestigt hier één voorwaarde. Begin onderaan.","Nhấn một hào để đổi âm dương. Trong ví dụ này, hào liền xác nhận một điều kiện. Bắt đầu từ dưới lên."],"labels":["Model validated/Risk assessed/Pilot completed/Monitoring and stop plan/Resources approved/Release authorised","Modèle validé/Risque évalué/Essai pilote terminé/Surveillance et plan d’arrêt/Ressources approuvées/Mise en service autorisée","Model gevalideerd/Risico beoordeeld/Proef afgerond/Toezicht en stopplan/Middelen goedgekeurd/Ingebruikname toegestaan","Đã kiểm định mô hình/Đã đánh giá rủi ro/Đã hoàn thành thí điểm/Có giám sát và phương án dừng/Đã duyệt nguồn lực/Còn quyền triển khai"],"confirmed":["Confirmed","Confirmé","Bevestigd","Đã xác nhận"],"absent":["Unconfirmed","Non confirmé","Onbevestigd","Chưa xác nhận"],"reverse":["Reverse","Renverser","Omkeren","Đảo thứ tự"],"complement":["Complement","Complément","Complement","Đổi âm dương"],"begin":["Start from zero","Partir de zéro","Begin bij nul","Bắt đầu từ 0"],"test":["Test the missing line →","Tester le trait manquant →","Test de ontbrekende lijn →","Thử hào bị mất →"],"blocked":["Wait for the remaining conditions","Attendre les conditions manquantes","Wacht op de overige voorwaarden","Chưa đủ điều kiện triển khai"],"ready":["Authorised, with a choice still to make","Autorisation accordée, décision en attente","Toestemming is nog geen besluit","Đã được phép, vẫn cần quyết định"],"optional":["All six checks hold. A person can still defer release if the expected loss is too high.","Les six conditions sont réunies. La personne responsable peut encore reporter le lancement si la perte attendue est trop élevée.","Aan alle zes voorwaarden is voldaan. De verantwoordelijke kan de start uitstellen als het verwachte verlies te hoog is.","Cả sáu điều kiện đều thỏa. Người phụ trách vẫn có thể hoãn nếu tổn thất kỳ vọng quá cao."],"order":["Valid hexagram, out of order for this AI example","Hexagramme valide, ordre de préparation non respecté","Geldig hexagram, onjuiste volgorde voor dit AI-voorbeeld","Quẻ hợp lệ, nhưng sai trình tự trong ví dụ AI"],"needs":["Required first","Prérequis","Eerst vereist","Điều kiện phải có trước"],"nextStep":["Choose the next check","Choisir la prochaine étape","Kies de volgende stap","Chọn bước tiếp theo"],"why":["Line 6 alone separates a finished pilot with resources from permission to release. Try switching it on.","Seul le trait 6 distingue ici un projet financé et testé d’un projet autorisé. Activez-le.","Alleen lijn 6 scheidt hier een gefinancierde proef van toestemming voor ingebruikname. Zet die lijn aan.","Hào 6 là điểm khác biệt duy nhất giữa việc đã thí điểm, có nguồn lực và việc có quyền triển khai. Hãy bật hào này."],"lossTitle":["Can a shorter report hide permission?","Un résumé peut-il masquer l’autorisation ?","Kan een samenvatting toestemming verbergen?","Bản tóm tắt có che mất quyền triển khai?"],"lossIntro":["Apply N once to keep lines 2–5, or twice to keep only 3 and 4. Repeated lines add no information.","Une application de N garde les traits 2 à 5. Deux applications ne gardent que 3 et 4. La répétition n’ajoute rien.","Eén stap N bewaart lijnen 2–5, twee stappen alleen 3 en 4. Herhaling voegt geen informatie toe.","Áp dụng N một lần giữ lại hào 2–5, hai lần chỉ còn hào 3 và 4. Lặp lại các hào không tạo thêm thông tin."],"maps":["Original x/One step N/Two steps N²","Original x/Une fois N/Deux fois N²","Origineel x/Eén stap N/Twee stappen N²","Gốc x/Một lần N/Hai lần N²"],"pair":["Try 43 and 1","Comparer 43 et 1","Vergelijk 43 en 1","So sánh quẻ 43 và 1"],"reports":["Reports","Résumés","Rapporten","Bản tóm tắt"],"states":["Inputs per report","Entrées par résumé","Invoer per rapport","Đầu vào mỗi bản"],"info":["Entropy (bits)","Entropie (bits)","Entropie (bits)","Entropy (bit)"],"uniform":["All 64 inputs equally likely. The output code is a report, never a new permission.","Les 64 entrées sont équiprobables. Le code de sortie décrit un résumé et ne confère aucune autorisation.","Alle 64 invoeren zijn even waarschijnlijk. De uitvoer is een rapport en verleent geen toestemming.","Giả sử 64 đầu vào đồng xác suất. Mã đầu ra là bản tóm tắt, không cấp quyền triển khai."],"same":["Inputs with this report","Entrées donnant ce résumé","Invoer met dit rapport","Các quẻ cho cùng bản tóm tắt"],"ambig":["A decision changes inside this group","La décision peut changer au sein de ce groupe","Binnen deze groep kan de beslissing veranderen","Cùng bản tóm tắt, quyền triển khai khác nhau"],"detail":["43 and 1 both give 111111 under N. Only 1 has valid authority. A person who sees only the report must check the original evidence.","43 et 1 donnent tous deux 111111 sous N. Seul 1 est autorisé. Il faut vérifier le dossier d’origine.","43 en 1 geven beide 111111 onder N. Alleen 1 heeft toestemming. Controleer het oorspronkelijke dossier.","Quẻ 43 và 1 đều cho 111111 sau phép N. Chỉ quẻ 1 có quyền triển khai. Người đọc cần xem lại bằng chứng gốc."],"notAmbig":["This group preserves the release answer","La réponse est conservée pour ce groupe","Deze groep behoudt het antwoord","Nhóm này vẫn cho cùng kết luận về quyền triển khai"],"noneFeasible":["No input in this group meets the preparation order.","Aucune entrée du groupe ne respecte l’ordre de préparation.","Geen invoer in deze groep volgt de voorbereidingsvolgorde.","Không có quẻ nào trong nhóm này thỏa trình tự chuẩn bị."],"noMerge":["Each report identifies one input. Try N and compare 43 with 1.","Chaque résumé identifie une entrée. Essayez N et comparez 43 et 1.","Elk rapport bepaalt één invoer. Probeer N en vergelijk 43 met 1.","Mỗi báo cáo xác định một đầu vào. Hãy thử N và so sánh quẻ 43 với quẻ 1."],"refuse":["None of the feasible inputs here allows release. The next preparation steps can still differ.","Aucun état admissible ici ne permet la mise en service. Les étapes suivantes peuvent différer.","Geen haalbare invoer hier geeft toestemming. De volgende stappen kunnen wel verschillen.","Không trạng thái khả thi nào ở đây cho phép triển khai. Bước chuẩn bị tiếp theo vẫn có thể khác."],"feasible":["Fits the preparation order","Respecte l’ordre de préparation","Volgt de voorbereidingsvolgorde","Đúng trình tự chuẩn bị"],"prob":["Adverse event probability p","Probabilité p d’un incident","Kans p op een incident","Xác suất sự cố p"],"expected":["Release loss 8p","Perte au lancement 8p","Verlies bij start 8p","Tổn thất triển khai 8p"],"delay":["Deferral cost","Coût du report","Uitstelkosten","Chi phí hoãn"],"selection":["Original record","Dossier initial","Origineel dossier","Hồ sơ gốc"],"release":["Release has lower expected loss.","La mise en service minimise la perte attendue.","Starten geeft het laagste verwachte verlies.","Triển khai có tổn thất kỳ vọng thấp hơn."],"tie":["Both actions cost the same.","Les deux choix ont le même coût.","Beide opties kosten evenveel.","Hai lựa chọn có cùng chi phí."],"defer":["Deferring costs less.","Le report coûte moins cher.","Uitstellen is goedkoper.","Hoãn có chi phí thấp hơn."],"noPermit":["Release is unavailable, even at low risk.","Même à faible risque, le lancement reste interdit.","Ook bij laag risico is starten niet toegestaan.","Dù rủi ro thấp, vẫn chưa được phép triển khai."],"threshold":["If authorised, the two costs cross at p = 12.5%.","Avec autorisation, les coûts s’égalisent à p = 12,5 %.","Bij toestemming zijn de kosten gelijk voor p = 12,5%.","Khi đã có quyền triển khai, hai chi phí bằng nhau tại p = 12,5%."],"update":["Should the model change?","Faut-il modifier le modèle ?","Mag het model veranderen?","Có nên cập nhật mô hình?"],"intro":["Compare three learning directions. A smaller prediction loss can still put a protected outcome at risk.","Comparez trois directions d’apprentissage. Une perte plus faible peut s’accompagner d’un risque accru pour un résultat protégé.","Vergelijk drie leerrichtingen. Ook als de voorspelfout daalt, kan een beschermd risico stijgen.","So sánh ba hướng học. Sai số dự báo có thể giảm trong khi rủi ro cần kiểm soát lại tăng."],"directions":["Proposed/Projected/Revised limit","Proposée/Projetée/Seuil révisé","Voorstel/Projectie/Nieuwe grens","Đề xuất/Phép chiếu/Ngưỡng mới"],"rate":["Step size h","Taille du pas h","Stapgrootte h","Độ dài bước h"],"limit":["Risk limit","Seuil de risque","Risicogrens","Ngưỡng rủi ro"],"exact":["Actual risk","Risque exact","Werkelijk risico","Rủi ro thực"],"lin":["Linear estimate","Estimation linéaire","Lineaire schatting","Ước lượng tuyến tính"],"metric":["Measure","Mesure","Maatstaf","Đại lượng"],"base":["Before","Avant","Voor","Trước"],"after":["After","Après","Na","Sau"],"lt":["Task loss","Perte de la tâche","Taakverlies","Hàm mất mát"],"ent":["Entropy (bits)","Entropie (bits)","Entropie (bits)","Entropy (bit)"],"pass":["Within the risk limit","Seuil respecté","Binnen de risicogrens","Trong ngưỡng rủi ro"],"fail":["Stop this update","Suspendre cette mise à jour","Houd deze update tegen","Dừng bước cập nhật này"],"hold":["No change at h = 0.","Aucun changement pour h = 0.","Geen verandering bij h = 0.","Mô hình giữ nguyên khi h = 0."],"avoid":["The proposed step lowers loss and entropy but raises risk. Compare it with the projected step at the same h.","Le pas proposé réduit la perte et l’entropie mais accroît le risque. Comparez au pas projeté pour le même h.","De voorgestelde stap verlaagt verlies en entropie maar verhoogt het risico. Vergelijk met de projectie bij dezelfde h.","Bước đề xuất giảm cả hàm mất mát và entropy nhưng làm tăng rủi ro. Hãy thử phép chiếu với cùng h."],"fix":["The projection sets the second component to zero. It gives the same task improvement while keeping risk at 0.04.","La projection annule la seconde composante. Le gain est le même et le risque reste à 0,04.","De projectie zet de tweede component op nul. De taakwinst blijft gelijk en het risico blijft 0,04.","Phép chiếu đặt thành phần thứ hai bằng 0. Mức cải thiện nhiệm vụ giữ nguyên và rủi ro vẫn là 0,04."],"curve":["At h = 0.25, the linear estimate just meets 0.05, but actual risk is 0.050625. The exact maximum step is √5 − 2 ≈ 0.236068.","À h = 0,25, l’estimation atteint 0,05, mais le risque exact vaut 0,050625. Le pas maximal vaut √5 − 2 ≈ 0,236068.","Bij h = 0,25 voorspelt het lineaire model 0,05, maar het risico is 0,050625. De maximale stap is √5 − 2 ≈ 0,236068.","Tại h = 0,25, ước lượng tuyến tính vừa chạm 0,05 nhưng rủi ro thực là 0,050625. Bước lớn nhất bằng √5 − 2 ≈ 0,236068."],"check":["Passing the risk test alone cannot authorise release. Recheck all six conditions for the new version.","Le seul respect du seuil ne suffit pas. Vérifiez les six conditions pour la nouvelle version.","Alleen de risicotoets geeft geen toestemming. Controleer alle zes voorwaarden voor de nieuwe versie.","Đạt ngưỡng rủi ro chưa đủ để triển khai. Cần kiểm tra lại sáu điều kiện cho phiên bản mới."],"guide":["How to read the model and reproduce the examples","Lire le modèle et reproduire les exemples","Het model lezen en de voorbeelden herhalen","Cách đọc mô hình và tái hiện ví dụ"],"context":["The six lines are a modern teaching model. The short names identify the figures. They do not predict outcomes. Line 1 is the lowest and has weight 1. Line 6 has weight 32. No. 63 reads 101010 and has address 21.","Les six traits servent ici de modèle pédagogique moderne. Les noms identifient les figures sans prédire les résultats. Le trait 1, en bas, vaut 1. Le trait 6 vaut 32. Le n° 63 se lit 101010 et son adresse est 21.","De zes lijnen vormen hier een modern lesmodel. De namen duiden de figuren aan en voorspellen geen uitkomst. Lijn 1 onderaan weegt 1. Lijn 6 weegt 32. Nummer 63 leest als 101010 en heeft adres 21.","Sáu hào được dùng trong mô hình minh họa hiện đại. Tên quẻ giúp nhận dạng, không dùng để dự đoán kết quả. Hào 1 ở dưới cùng có trọng số 1. Hào 6 có trọng số 32. Quẻ 63 có mã 101010 và địa chỉ 21."],"rules":["Each arrow requires the left step first. Only 11 states follow this preparation order. Flipping lines explores all 64, even inconsistent records. Reversal reads the lines backwards. Complement switches every line.","Chaque flèche impose l’étape de gauche en premier. Seuls 11 états respectent cet ordre. Inverser les traits permet d’explorer les 64 états, même incohérents. Le renversement lit les traits à rebours. Le complément les inverse tous.","Elke pijl vereist eerst de stap links. Slechts 11 toestanden volgen deze volgorde. Via de lijnen kun je alle 64 onderzoeken, ook tegenstrijdige situaties. Omkeren leest de lijnen achterstevoren. Het complement wisselt elke lijn.","Mỗi mũi tên yêu cầu bước bên trái hoàn thành trước. Chỉ 11 trạng thái đúng trình tự này. Có thể đổi hào để thử cả 64 trường hợp. Đảo thứ tự đọc sáu hào theo chiều ngược lại. Đổi âm dương thay tất cả hào liền bằng hào đứt và ngược lại."],"theory":["Human-Centered Learning Mechanics (HCLM) compares improvement with commitments set by people. Here L measures task loss, R protected risk and H₂ the binary entropy of a representation. The release probability model uses a separate p. All numbers are illustrative.","Human-Centered Learning Mechanics (HCLM) confronte le gain aux engagements fixés par les personnes responsables. L mesure la perte, R le risque protégé et H₂ l’entropie binaire d’une représentation. La probabilité p de l’exemple de décision est distincte. Les valeurs sont illustratives.","Human-Centered Learning Mechanics (HCLM) toetst verbetering aan grenzen die mensen stellen. L meet taakverlies, R het te begrenzen risico en H₂ de binaire entropie van een representatie. De kans p uit het beslismodel staat hier los van. De cijfers zijn illustratief.","Human-Centered Learning Mechanics (HCLM) đối chiếu mức cải thiện với giới hạn do con người đặt ra. L đo hàm mất mát, R đo rủi ro cần kiểm soát và H₂ là entropy nhị phân của biểu diễn. Xác suất p ở phần quyết định là đại lượng riêng. Các con số chỉ dùng để minh họa."],"catalog":["All research labs ↗","Tous les laboratoires ↗","Alle onderzoekslabs ↗","Tất cả lab nghiên cứu ↗"],"cite":["Cite the book ↗","Citer le livre ↗","Boek citeren ↗","Trích dẫn sách ↗"],"code":["Source and tests ↗","Code et tests ↗","Broncode en tests ↗","Mã nguồn và kiểm thử ↗"]};
+// The report groups all binary inputs first, then checks the preparation order.
+function report(){
+  const group=M.group(n,k), legal=group.filter(M.possible);
+  const count=64/group.length, mixed=legal.includes(63)&&legal.length>1;
+  const note=!k?'noMerge':!legal.length?'noneFeasible':mixed?'detail':'refuse';
+  const display=group.map(a=>{
+    const label=!M.possible(a)?t('order'):a===63?t('ready'):t('blocked');
+    return `<button data-n="${a}" aria-pressed="${a===n}" title="${label}" aria-label="${M.number(a)} · ${M.bits(a)} · ${label}">${hex(a)}<span>${M.number(a)}<small>${M.bits(a)}</small></span></button>`;
+  }).join('');
+  return `<h3>${t('lossTitle')}</h3><p class="desc">${t('lossIntro')}</p>
+    ${choices('maps',k)}
+    <div class="row"><span class="big">${short(n)} → ${short(M.project(n,k))}</span>${button('pair',t('pair'))}</div>
+    <div class="stats">${[['reports',count],['states',group.length],['info',Math.log2(count)]].map(([key,num])=>`<div><small>${t(key)}</small><strong>${num}</strong></div>`).join('')}</div>
+    <p class="desc">${t('uniform')}</p>
+    <div class="row"><b>${t('same')}</b><span class="small">${t('feasible')} · ${legal.length}/${group.length}</span></div>
+    <div class="mini">${display}</div>
+    ${warn(!legal.length?t('order'):t(mixed?'ambig':'notAmbig'),t(note),mixed||!legal.length)}
+    <p><b>${t('selection')} · ${M.number(n)}</b> · ${t(!M.possible(n)?'order':n===63?'ready':'blocked')}</p>
+    <div class="row"><label for="prob">${t('prob')}</label><output id="probOut" for="prob"></output></div>
+    <input type="range" id="prob" min="0" max="1000" step="1" value="${Math.round(p*1000)}">
+    <div id="costOutput" aria-live="polite"></div>
+    <div class="row inline">${button('go0','← '+list('tabs')[0])}${button('go2',list('tabs')[2]+' →')}</div>`;
+}
+function costs(){
+  if(!$('probOut'))return;
+  $('probOut').textContent=fmt(p*100,1)+'%';
+  const decision=M.decide(n,p),unavailable=decision==='inconsistent'||decision==='blocked';
+  $('costOutput').innerHTML=`<div class="row"><span>${t('expected')} <strong>${fmt(8*p,3)}</strong></span><span>${t('delay')} <strong>1</strong></span></div>
+    ${warn(t(unavailable?'noPermit':decision),t('threshold'),unavailable)}`;
+}
+
+function update(){
+  return `<h3>${t('update')}</h3><div class="small">Human-Centered Learning Mechanics (HCLM)</div><p class="desc">${t('intro')}</p>
+    ${choices('directions',v)}
+    <div class="row"><label for="h">${t('rate')}</label><output id="hOut" for="h"></output></div>
+    <input type="range" id="h" min="0" max="500" step="1" value="${Math.round(h*1000)}">
+    <div class="row"><div class="inline">${button('try','h = '+fmt(.25,2))}${button('safe','√5 − 2 ≈ '+fmt(.236,3))}</div>
+    <span class="code">v = (${fmt(.8,1)}, ${fmt([-.6,0,-.1][v],1)})</span></div>
+    <div id="riskPlot"></div>
+    <div class="key"><span>${t('exact')}</span><span>${t('lin')}</span><span>${t('limit')} · ${fmt(v===2?.05:.04,2)}</span></div>
+    <div id="stepOutput" aria-live="polite"></div>
+    <p class="desc"><b>${t('selection')} ${M.number(n)} · ${t(!M.possible(n)?'order':n===63?'ready':'blocked')}</b></p><p class="desc">${t('check')}</p>
+    <div class="inline">${button('go0','← '+list('tabs')[0])}${button('go1',list('tabs')[1])}</div>`;
+}
+function evaluateUpdate(){
+  if(!$('hOut'))return;
+  const dy=[-.6,0,-.1][v], limit=v===2?.05:.04, start=M.step(0,dy), end=M.step(h,dy);
+  $('hOut').textContent=fmt(h,3);
+  // Zoom the y axis for the projected and revised cases, retaining labelled ticks.
+  const lo=v===0?0:.03,hi=v===0?.26:.07;
+  const X=a=>54+820*a,Y=r=>159-144*(r-lo)/(hi-lo);
+  const grid=(v===0?[0,.04,.10,.15,.20,.25]:[.03,.04,.05,.06,.07]).map(r=>`
+    <path d="M54 ${Y(r)}H464" stroke="#d6ded4"/><text x="45" y="${Y(r)+4}" text-anchor="end">${fmt(r,2)}</text>`).join('');
+  const xs=Array.from({length:6},(_,i)=>`<text x="${X(i/10)}" y="179" text-anchor="middle">${fmt(i/10,1)}</text>`).join('');
+  const path=Array.from({length:101},(_,i)=>`${X(i/200)},${Y(M.step(i/200,dy).risk)}`).join(' ');
+  $('riskPlot').innerHTML=`<svg class="plot" role="img" aria-label="${t('exact')} ${fmt(end.risk,6)} · ${t('limit')} ${fmt(limit,2)}" viewBox="0 0 498 190" fill="#526862" font-size="13">
+    ${grid}${xs}<text x="485" y="179">h</text><text x="9" y="15">R</text>
+    <path d="M54 ${Y(limit)}H464" stroke="#ad3e22" stroke-width="2.5" stroke-dasharray="9 5"/>
+    <polyline fill="none" stroke="#0e6258" stroke-width="3" points="${path}"/>
+    <path d="M54 ${Y(.04)}L464 ${Y(M.step(.5,dy).linear)}" stroke="#597887" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <path d="M${X(h)} 159V${Y(end.risk)}" stroke="#526862" stroke-dasharray="3 3"/>
+    <circle cx="${X(h)}" cy="${Y(end.linear)}" r="4" fill="#597887"/>
+    <circle cx="${X(h)}" cy="${Y(end.risk)}" r="5" stroke="white" stroke-width="1.5" fill="#0e6258"/>
+    </svg>`;
+  const rows=[['lt','loss'],['ent','entropy'],['lin','linear'],['exact','risk']].map(([label,field])=>
+    `<tr><th scope="row">${t(label)}</th><td>${fmt(start[field],6)}</td><td class="${field==='risk'&&!end.pass?'bad':''}">${fmt(end[field],6)}</td></tr>`).join('');
+  $('stepOutput').innerHTML=`<table><thead><tr><th>${t('metric')}</th><th>${t('base')}</th><th>${t('after')}</th></tr></thead><tbody>${rows}</tbody></table>
+    ${warn(t(end.pass?'pass':'fail'),t(h===0?'hold':['avoid','fix','curve'][v]),!end.pass)}`;
+}
+
+
+'use strict';
+const $=id=>document.getElementById(id);
+const languages=['en','fr','nl','vi'], M=Model;
+const params=new URLSearchParams(location.search);
+const integer=(key,max,def=0,min=0)=>{let x=Number(params.get(key));return params.has(key)&&Number.isInteger(x)&&x>=min&&x<=max?x:def};
+let lang=Math.max(0,languages.indexOf(params.get('lang'))), n=M.addr[integer('hex',64,43,1)-1], page=integer('tab',2), k=integer('map',2,1), h=integer('h',500,250)/1000, v=integer('v',2), p=integer('p',1000,77)/1000;
+const t=id=>words[id][lang],list=id=>t(id).split('/'),fmt=(x,d=3)=>x.toLocaleString(languages[lang],{minimumFractionDigits:d,maximumFractionDigits:d});
+const label=a=>names[M.number(a)-1][2+lang];
+const hex=a=>`<span class="hex" aria-hidden="true">${[...M.bits(a)].reverse().map(x=>`<i class="${x==='0'?'broken':''}"></i>`).join('')}</span>`;
+const short=a=>`<span class="code">${M.bits(a)}</span>`;
+const button=(act,content,attr='')=>`<button data-action="${act}" ${attr}>${content}</button>`;
+const warn=(head,desc,bad=false)=>`<div class="feedback ${bad?'warn':''}" role="status"><b>${head}</b><p>${desc}</p></div>`;
+const choices=(key,active)=>`<div class="controls">${list(key).map((s,i)=>button(key+i,s,`aria-pressed="${active===i}"`)).join('')}</div>`;
+const strip=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s/g,'');
+function sync(){
+ const q=new URLSearchParams({lang:languages[lang],hex:M.number(n),tab:page,map:k,p:Math.round(p*1000),v,h:Math.round(h*1000)});
+ if(location.protocol!=='file:')history.replaceState(null,'','?'+q);
+ return location.href.split(/[?#]/)[0]+'?'+q;
+}
+function ridges(){
+ let out='';
+ for(let z=0;z<4;z++){
+   const points=[];
+   for(let x=0;x<=544;x+=3){
+     const u=x/545, wave=6*Math.sin(x/18+z*2)+11*Math.cos(x/31+z*3)+9*Math.sin(x/36+z)+2*Math.sin(x*.45+z);
+     const y=178-(76-z*14)*u-28*Math.exp(-((x-322-z*38)**2)/6300)+wave*(.15+u);
+     points.push(`${x} ${y.toFixed(1)}`);
+   }
+   out+=`<path d="M${points.join(' L')}V190 H0Z" fill="${['#c4cec0','#91ae9e','#608e81','#255c57'][z]}" opacity=".9"/>`;
+   for(let j=1;j<=7;j++)out+=`<path d="M${points.join(' L')}" transform="translate(${j*2},${j*3})" stroke="#fffbea" stroke-width=".75" fill="none" opacity=".22"/>`;
+ }
+ $('ranges').innerHTML=out;
+}
+function translate(){
+ document.documentElement.lang=languages[lang];document.title=t('title')+' · Kim Phuc Tran';
+ $('lang').value=languages[lang];
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+ $('lang').setAttribute('aria-label',['Language','Langue','Taal','Ngôn ngữ'][lang]);
+ $('find').placeholder=t('find');$('find').setAttribute('aria-label',t('find'));$('sort').setAttribute('aria-label',t('sortlabel'));
+ let previous=$('sort').selectedIndex;
+ $('sort').innerHTML=list('sort').map(x=>`<option>${x}</option>`).join('');
+ $('sort').selectedIndex=Math.max(0,previous);
+ for(let id of ['prev','next'])$(id).setAttribute('aria-label',t(id));
+ $('catalog').search='?lang='+languages[lang];
+ $('notes').innerHTML=`<div><h3>${t('atlas')}</h3><p>${t('context')}</p><p class="code">1 → 3 → 5 → 6 &nbsp; · &nbsp; 2 → 4 → 5 → 6</p><p>${t('rules')}</p></div><div><h3>AI & HCLM</h3><p>N(x) = (x₂, x₃, x₄, x₃, x₄, x₅)</p><p>${t('theory')}</p><p>θ = (0, −0.2) + h · v<br>L = (θ₁ − 1)² / 2 &nbsp; · &nbsp; R = θ₂²<br>E = H₂(1 / (1 + exp(−θ₂)))</p><a href="https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking/tree/master/lab">${t('code')}</a></div>`;
+}
+function results(){
+ const query=strip($('find').value),sort=$('sort').selectedIndex;
+ const items=sort===1?[...M.addr].sort((a,b)=>a-b):M.addr;
+ return items.filter(a=>{
+  const i=M.number(a);
+  if(sort===2&&!M.possible(a))return false;
+  if(!query)return true;
+  if(/^[01]{6}$/.test(query))return M.bits(a)===query;
+  if(/^\d+$/.test(query))return Number(query)===i;
+  return names[i-1].some(v=>strip(v).includes(query));
+ });
+}
+function atlas(){
+ const keys=results();
+ $('matrix').innerHTML=keys.map(a=>{
+   const title=`${M.number(a)} · ${label(a)} · ${names[M.number(a)-1][1]} · ${M.bits(a)}`;
+   return `<button class="tile" data-n="${a}" title="${title}" aria-label="${title}" aria-pressed="${n===a}">${hex(a)}${M.number(a)}</button>`;
+ }).join('');
+ $('matches').innerHTML=keys.length?`${keys.length} / 64`:button('clear',t('none'));
+}
+function six(){
+ const bits=M.bits(n),names6=list('labels'),missing=M.conflicts(n);
+ const rows=Array.from({length:6},(_,j)=>{
+   const i=6-j,on=bits[i-1]==='1';
+   return button(`flip${i}`,`<span class="num">${i}</span><span class="bar ${on?'':'broken'}"></span><span>${names6[i-1]}</span><span class="value">${+on}</span>`,`class="line ${on?'':'off'}" aria-label="${t('line')} ${i} · ${names6[i-1]} · ${t(on?'confirmed':'absent')}" aria-pressed="${on}"`);
+ }).join('');
+ let msg=missing.length?warn(t('order'),t('needs')+'<br>'+missing.map(([i,j])=>`${i}. ${names6[i-1]} → ${j}. ${names6[j-1]}`).join('<br>'),true)
+ :n===63?warn(t('ready'),t('optional')):warn(t('blocked'),(n===31?t('why')+'<br>':'')+t('nextStep')+`<br>${M.next(n).map(i=>button('flip'+i,`${i} · ${names6[i-1]}`)).join(' ')}`,true);
+ return `<h3>${t('question')}</h3><p class="desc">${t('touch')}</p><div class="lines">${rows}</div><div class="row"><span class="small">${t('lower')} · ${list('trigram')[n&7]}</span><span class="small">${t('upper')} · ${list('trigram')[n>>3]}</span></div><div class="controls">${['reverse','complement','begin'].map(id=>button(id,t(id))).join('')}</div>${msg}<div class="inline">${button('pair',t('test'),'class="strong"')}</div>`;
+}
+
+function render(){
+ const i=M.number(n),entry=names[i-1];
+ $('tabs').innerHTML=list('tabs').map((s,j)=>button('go'+j,`<b>0${j+1}</b> ${s}`,`aria-pressed="${page===j}"`)).join('');
+ $('chapter').textContent=list('chapter')[page]+'   /   '+list('tabs')[page];
+ $('name').innerHTML=`<span lang="zh">${entry[0]}</span> ${i} · ${label(n)}`;
+ $('pinyin').innerHTML=`${entry[1]} &nbsp; · &nbsp; ${short(n)} &nbsp; · &nbsp; ${t('address')} ${n}`;
+ $('panel').innerHTML=[six,report,update][page]();if(page===1)costs();if(page===2)evaluateUpdate();
+ atlas();sync();
+}
+function pick(a,force=false){
+ n=a;
+ if(force||!results().includes(n)){$('find').value='';$('sort').selectedIndex=0}
+ render();
+}
+function walk(delta){
+ const set=results(),j=set.indexOf(n);if(!set.length)return;
+ pick(set[j<0?0:(j+delta+set.length)%set.length]);
+}
+$('lang').onchange=e=>{lang=languages.indexOf(e.target.value);translate();render()};
+$('prev').onclick=()=>walk(-1);$('next').onclick=()=>walk(1);
+$('jump').onclick=()=>$('atlas').scrollIntoView({block:'start'});
+$('find').oninput=atlas;$('sort').onchange=atlas;
+$('find').onkeydown=e=>{if(e.key==='Enter'&&results().length)pick(results()[0])};
+$('random').onclick=()=>{let pool=results().filter(a=>a!==n);if(!pool.length)pool=M.addr.filter(a=>a!==n);pick(pool[Math.floor(Math.random()*pool.length)])};
+$('restart').onclick=()=>{page=0;k=1;p=.077;v=0;h=.25;pick(31,true)};
+let toast;
+$('share').onclick=async()=>{const link=sync();try{await navigator.clipboard.writeText(link);$('toast').textContent=t('copied')}catch{window.prompt(t('share'),link)}clearTimeout(toast);toast=setTimeout(()=>$('toast').textContent='',2500)};
+$('panel').oninput=e=>{
+ if(e.target.id==='prob'){p=+e.target.value/1000;costs()}
+ if(e.target.id==='h'){h=+e.target.value/1000;evaluateUpdate()}
+ sync();
+};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-action],button[data-n]');if(!btn)return;
+ const a=btn.dataset.action,fromAtlas=btn.classList.contains('tile'),focus=btn.matches(':focus-visible'),oldPage=page;
+ if(btn.dataset.n!==undefined)pick(+btn.dataset.n);
+ else if(a.startsWith('flip'))pick(n^(1<<(+a.slice(4)-1)));
+ else if(a==='begin')pick(0);
+ else if(a==='complement')pick(M.C(n));
+ else if(a==='reverse')pick(M.R(n));
+ else if(a==='clear')pick(n,true);
+ else if(a==='pair'){page=1;k=1;pick(n===31&&oldPage===1?63:31,true)}
+ else{
+  if(a.startsWith('go'))page=+a.at(-1);
+  if(a.startsWith('maps'))k=+a.at(-1);
+  if(a.startsWith('directions'))v=+a.at(-1);
+  if(a==='try')h=.25;
+  if(a==='safe'){v=2;h=.236}
+  render();
+ }
+ if(focus){
+  const node=document.querySelector(a?`[data-action="${a}"]`:`.${fromAtlas?'atlas':'stage'} [data-n="${n}"]`);
+  (node||$('next')).focus({preventScroll:true});
+ }
+ if((fromAtlas&&matchMedia('(max-width:880px)').matches&&!focus)||a==='pair'||(page!==oldPage&&!btn.closest('#tabs')))$('stage').scrollIntoView({block:'start'});
+});
+ridges();translate();render()
+</script></body></html>

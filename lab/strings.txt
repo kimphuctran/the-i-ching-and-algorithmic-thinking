@@ -1,0 +1,90 @@
+book|Book PDF ↗|Livre PDF ↗|Boek PDF ↗|Sách PDF ↗
+title|The I Ching and Algorithmic Thinking|Le Yi Jing et la pensée algorithmique|De I Tjing en algoritmisch denken|Kinh Dịch và tư duy thuật toán
+kicker|Interactive book lab   /   AI & HCLM|Laboratoire interactif   /   IA & HCLM|Interactief boeklab   /   AI & HCLM|Phòng thí nghiệm tương tác   /   AI & HCLM
+lead|What can a single line change about an AI decision? Explore all 64 hexagrams.|Que change un seul trait dans une décision d’IA ? Explorez les 64 hexagrammes.|Wat verandert één lijn aan een AI-beslissing? Verken alle 64 hexagrammen.|Một hào có thể thay đổi quyết định về AI ra sao? Hãy thử cả 64 quẻ.
+reset|↺ Reset|↺ Réinitialiser|↺ Herstellen|↺ Đặt lại
+share|Copy link ↗|Copier le lien ↗|Link kopiëren ↗|Sao chép liên kết ↗
+copied|Link copied|Lien copié|Link gekopieerd|Đã sao chép liên kết
+tabs|Six lines/What AI loses/HCLM updates|Six traits/Pertes d’information/Mise à jour HCLM|Zes lijnen/Informatieverlies/HCLM-update|Sáu hào/AI bỏ sót gì?/Cập nhật HCLM
+atlas|64 hexagrams|64 hexagrammes|64 hexagrammen|64 quẻ
+random|Shuffle ↗|Au hasard ↗|Willekeurig ↗|Ngẫu nhiên ↗
+find|Name or number|Nom ou numéro|Naam of nummer|Tên hoặc số quẻ
+sort|King Wen order/Binary address/Feasible only (11)|Ordre du roi Wen/Adresse binaire/États possibles (11)|Volgorde van koning Wen/Binair adres/Haalbaar (11)|Thứ tự Văn Vương/Địa chỉ nhị phân/Đúng trình tự (11)
+sortlabel|Display order|Ordre d’affichage|Weergavevolgorde|Cách sắp xếp
+legend|Solid = 1   ·   Broken = 0   ·   Read upwards|Plein = 1   ·   Brisé = 0   ·   Lire de bas en haut|Heel = 1   ·   Gebroken = 0   ·   Lees omhoog|Liền = 1   ·   Đứt = 0   ·   Đọc từ dưới lên
+none|No match. Clear search|Aucun résultat. Effacer|Geen resultaat. Wissen|Không có kết quả. Xóa tìm kiếm
+prev|Previous hexagram|Hexagramme précédent|Vorig hexagram|Quẻ trước
+next|Next hexagram|Hexagramme suivant|Volgend hexagram|Quẻ sau
+chapter|Chapters 1–3/Chapters 2–3/Chapter 5|Chapitres 1 à 3/Chapitres 2 et 3/Chapitre 5|Hoofdstuk 1–3/Hoofdstuk 2–3/Hoofdstuk 5|Chương 1–3/Chương 2–3/Chương 5
+line|Line|Trait|Lijn|Hào
+trigram|Earth/Thunder/Water/Lake/Mountain/Fire/Wind/Heaven|Terre/Tonnerre/Eau/Lac/Montagne/Feu/Vent/Ciel|Aarde/Donder/Water/Meer/Berg/Vuur/Wind/Hemel|Khôn · Đất/Chấn · Sấm/Khảm · Nước/Đoài · Đầm/Cấn · Núi/Ly · Lửa/Tốn · Gió/Càn · Trời
+lower|Lower|En bas|Onder|Hạ
+upper|Upper|En haut|Boven|Thượng
+address|Address|Adresse|Adres|Địa chỉ
+question|Can this AI service go live?|Peut-on mettre cette IA en service ?|Mag deze AI in gebruik worden genomen?|Hệ thống AI này đã được phép triển khai chưa?
+touch|Flip any line. In this example, a solid line confirms one condition. Start at the bottom.|Inversez un trait. Dans cet exemple, un trait plein confirme une condition. Commencez en bas.|Wissel een lijn. Een hele lijn bevestigt hier één voorwaarde. Begin onderaan.|Nhấn một hào để đổi âm dương. Trong ví dụ này, hào liền xác nhận một điều kiện. Bắt đầu từ dưới lên.
+labels|Model validated/Risk assessed/Pilot completed/Monitoring and stop plan/Resources approved/Release authorised|Modèle validé/Risque évalué/Essai pilote terminé/Surveillance et plan d’arrêt/Ressources approuvées/Mise en service autorisée|Model gevalideerd/Risico beoordeeld/Proef afgerond/Toezicht en stopplan/Middelen goedgekeurd/Ingebruikname toegestaan|Đã kiểm định mô hình/Đã đánh giá rủi ro/Đã hoàn thành thí điểm/Có giám sát và phương án dừng/Đã duyệt nguồn lực/Còn quyền triển khai
+confirmed|Confirmed|Confirmé|Bevestigd|Đã xác nhận
+absent|Unconfirmed|Non confirmé|Onbevestigd|Chưa xác nhận
+reverse|Reverse|Renverser|Omkeren|Đảo thứ tự
+complement|Complement|Complément|Complement|Đổi âm dương
+begin|Start from zero|Partir de zéro|Begin bij nul|Bắt đầu từ 0
+test|Test the missing line →|Tester le trait manquant →|Test de ontbrekende lijn →|Thử hào bị mất →
+blocked|Wait for the remaining conditions|Attendre les conditions manquantes|Wacht op de overige voorwaarden|Chưa đủ điều kiện triển khai
+ready|Authorised, with a choice still to make|Autorisation accordée, décision en attente|Toestemming is nog geen besluit|Đã được phép, vẫn cần quyết định
+optional|All six checks hold. A person can still defer release if the expected loss is too high.|Les six conditions sont réunies. La personne responsable peut encore reporter le lancement si la perte attendue est trop élevée.|Aan alle zes voorwaarden is voldaan. De verantwoordelijke kan de start uitstellen als het verwachte verlies te hoog is.|Cả sáu điều kiện đều thỏa. Người phụ trách vẫn có thể hoãn nếu tổn thất kỳ vọng quá cao.
+order|Valid hexagram, out of order for this AI example|Hexagramme valide, ordre de préparation non respecté|Geldig hexagram, onjuiste volgorde voor dit AI-voorbeeld|Quẻ hợp lệ, nhưng sai trình tự trong ví dụ AI
+needs|Required first|Prérequis|Eerst vereist|Điều kiện phải có trước
+nextStep|Choose the next check|Choisir la prochaine étape|Kies de volgende stap|Chọn bước tiếp theo
+why|Line 6 alone separates a finished pilot with resources from permission to release. Try switching it on.|Seul le trait 6 distingue ici un projet financé et testé d’un projet autorisé. Activez-le.|Alleen lijn 6 scheidt hier een gefinancierde proef van toestemming voor ingebruikname. Zet die lijn aan.|Hào 6 là điểm khác biệt duy nhất giữa việc đã thí điểm, có nguồn lực và việc có quyền triển khai. Hãy bật hào này.
+lossTitle|Can a shorter report hide permission?|Un résumé peut-il masquer l’autorisation ?|Kan een samenvatting toestemming verbergen?|Bản tóm tắt có che mất quyền triển khai?
+lossIntro|Apply N once to keep lines 2–5, or twice to keep only 3 and 4. Repeated lines add no information.|Une application de N garde les traits 2 à 5. Deux applications ne gardent que 3 et 4. La répétition n’ajoute rien.|Eén stap N bewaart lijnen 2–5, twee stappen alleen 3 en 4. Herhaling voegt geen informatie toe.|Áp dụng N một lần giữ lại hào 2–5, hai lần chỉ còn hào 3 và 4. Lặp lại các hào không tạo thêm thông tin.
+maps|Original x/One step N/Two steps N²|Original x/Une fois N/Deux fois N²|Origineel x/Eén stap N/Twee stappen N²|Gốc x/Một lần N/Hai lần N²
+pair|Try 43 and 1|Comparer 43 et 1|Vergelijk 43 en 1|So sánh quẻ 43 và 1
+reports|Reports|Résumés|Rapporten|Bản tóm tắt
+states|Inputs per report|Entrées par résumé|Invoer per rapport|Đầu vào mỗi bản
+info|Entropy (bits)|Entropie (bits)|Entropie (bits)|Entropy (bit)
+uniform|All 64 inputs equally likely. The output code is a report, never a new permission.|Les 64 entrées sont équiprobables. Le code de sortie décrit un résumé et ne confère aucune autorisation.|Alle 64 invoeren zijn even waarschijnlijk. De uitvoer is een rapport en verleent geen toestemming.|Giả sử 64 đầu vào đồng xác suất. Mã đầu ra là bản tóm tắt, không cấp quyền triển khai.
+same|Inputs with this report|Entrées donnant ce résumé|Invoer met dit rapport|Các quẻ cho cùng bản tóm tắt
+ambig|A decision changes inside this group|La décision peut changer au sein de ce groupe|Binnen deze groep kan de beslissing veranderen|Cùng bản tóm tắt, quyền triển khai khác nhau
+detail|43 and 1 both give 111111 under N. Only 1 has valid authority. A person who sees only the report must check the original evidence.|43 et 1 donnent tous deux 111111 sous N. Seul 1 est autorisé. Il faut vérifier le dossier d’origine.|43 en 1 geven beide 111111 onder N. Alleen 1 heeft toestemming. Controleer het oorspronkelijke dossier.|Quẻ 43 và 1 đều cho 111111 sau phép N. Chỉ quẻ 1 có quyền triển khai. Người đọc cần xem lại bằng chứng gốc.
+notAmbig|This group preserves the release answer|La réponse est conservée pour ce groupe|Deze groep behoudt het antwoord|Nhóm này vẫn cho cùng kết luận về quyền triển khai
+noneFeasible|No input in this group meets the preparation order.|Aucune entrée du groupe ne respecte l’ordre de préparation.|Geen invoer in deze groep volgt de voorbereidingsvolgorde.|Không có quẻ nào trong nhóm này thỏa trình tự chuẩn bị.
+noMerge|Each report identifies one input. Try N and compare 43 with 1.|Chaque résumé identifie une entrée. Essayez N et comparez 43 et 1.|Elk rapport bepaalt één invoer. Probeer N en vergelijk 43 met 1.|Mỗi báo cáo xác định một đầu vào. Hãy thử N và so sánh quẻ 43 với quẻ 1.
+refuse|None of the feasible inputs here allows release. The next preparation steps can still differ.|Aucun état admissible ici ne permet la mise en service. Les étapes suivantes peuvent différer.|Geen haalbare invoer hier geeft toestemming. De volgende stappen kunnen wel verschillen.|Không trạng thái khả thi nào ở đây cho phép triển khai. Bước chuẩn bị tiếp theo vẫn có thể khác.
+feasible|Fits the preparation order|Respecte l’ordre de préparation|Volgt de voorbereidingsvolgorde|Đúng trình tự chuẩn bị
+prob|Adverse event probability p|Probabilité p d’un incident|Kans p op een incident|Xác suất sự cố p
+expected|Release loss 8p|Perte au lancement 8p|Verlies bij start 8p|Tổn thất triển khai 8p
+delay|Deferral cost|Coût du report|Uitstelkosten|Chi phí hoãn
+selection|Original record|Dossier initial|Origineel dossier|Hồ sơ gốc
+release|Release has lower expected loss.|La mise en service minimise la perte attendue.|Starten geeft het laagste verwachte verlies.|Triển khai có tổn thất kỳ vọng thấp hơn.
+tie|Both actions cost the same.|Les deux choix ont le même coût.|Beide opties kosten evenveel.|Hai lựa chọn có cùng chi phí.
+defer|Deferring costs less.|Le report coûte moins cher.|Uitstellen is goedkoper.|Hoãn có chi phí thấp hơn.
+noPermit|Release is unavailable, even at low risk.|Même à faible risque, le lancement reste interdit.|Ook bij laag risico is starten niet toegestaan.|Dù rủi ro thấp, vẫn chưa được phép triển khai.
+threshold|If authorised, the two costs cross at p = 12.5%.|Avec autorisation, les coûts s’égalisent à p = 12,5 %.|Bij toestemming zijn de kosten gelijk voor p = 12,5%.|Khi đã có quyền triển khai, hai chi phí bằng nhau tại p = 12,5%.
+update|Should the model change?|Faut-il modifier le modèle ?|Mag het model veranderen?|Có nên cập nhật mô hình?
+intro|Compare three learning directions. A smaller prediction loss can still put a protected outcome at risk.|Comparez trois directions d’apprentissage. Une perte plus faible peut s’accompagner d’un risque accru pour un résultat protégé.|Vergelijk drie leerrichtingen. Ook als de voorspelfout daalt, kan een beschermd risico stijgen.|So sánh ba hướng học. Sai số dự báo có thể giảm trong khi rủi ro cần kiểm soát lại tăng.
+directions|Proposed/Projected/Revised limit|Proposée/Projetée/Seuil révisé|Voorstel/Projectie/Nieuwe grens|Đề xuất/Phép chiếu/Ngưỡng mới
+rate|Step size h|Taille du pas h|Stapgrootte h|Độ dài bước h
+limit|Risk limit|Seuil de risque|Risicogrens|Ngưỡng rủi ro
+exact|Actual risk|Risque exact|Werkelijk risico|Rủi ro thực
+lin|Linear estimate|Estimation linéaire|Lineaire schatting|Ước lượng tuyến tính
+metric|Measure|Mesure|Maatstaf|Đại lượng
+base|Before|Avant|Voor|Trước
+after|After|Après|Na|Sau
+lt|Task loss|Perte de la tâche|Taakverlies|Hàm mất mát
+ent|Entropy (bits)|Entropie (bits)|Entropie (bits)|Entropy (bit)
+pass|Within the risk limit|Seuil respecté|Binnen de risicogrens|Trong ngưỡng rủi ro
+fail|Stop this update|Suspendre cette mise à jour|Houd deze update tegen|Dừng bước cập nhật này
+hold|No change at h = 0.|Aucun changement pour h = 0.|Geen verandering bij h = 0.|Mô hình giữ nguyên khi h = 0.
+avoid|The proposed step lowers loss and entropy but raises risk. Compare it with the projected step at the same h.|Le pas proposé réduit la perte et l’entropie mais accroît le risque. Comparez au pas projeté pour le même h.|De voorgestelde stap verlaagt verlies en entropie maar verhoogt het risico. Vergelijk met de projectie bij dezelfde h.|Bước đề xuất giảm cả hàm mất mát và entropy nhưng làm tăng rủi ro. Hãy thử phép chiếu với cùng h.
+fix|The projection sets the second component to zero. It gives the same task improvement while keeping risk at 0.04.|La projection annule la seconde composante. Le gain est le même et le risque reste à 0,04.|De projectie zet de tweede component op nul. De taakwinst blijft gelijk en het risico blijft 0,04.|Phép chiếu đặt thành phần thứ hai bằng 0. Mức cải thiện nhiệm vụ giữ nguyên và rủi ro vẫn là 0,04.
+curve|At h = 0.25, the linear estimate just meets 0.05, but actual risk is 0.050625. The exact maximum step is √5 − 2 ≈ 0.236068.|À h = 0,25, l’estimation atteint 0,05, mais le risque exact vaut 0,050625. Le pas maximal vaut √5 − 2 ≈ 0,236068.|Bij h = 0,25 voorspelt het lineaire model 0,05, maar het risico is 0,050625. De maximale stap is √5 − 2 ≈ 0,236068.|Tại h = 0,25, ước lượng tuyến tính vừa chạm 0,05 nhưng rủi ro thực là 0,050625. Bước lớn nhất bằng √5 − 2 ≈ 0,236068.
+check|Passing the risk test alone cannot authorise release. Recheck all six conditions for the new version.|Le seul respect du seuil ne suffit pas. Vérifiez les six conditions pour la nouvelle version.|Alleen de risicotoets geeft geen toestemming. Controleer alle zes voorwaarden voor de nieuwe versie.|Đạt ngưỡng rủi ro chưa đủ để triển khai. Cần kiểm tra lại sáu điều kiện cho phiên bản mới.
+guide|How to read the model and reproduce the examples|Lire le modèle et reproduire les exemples|Het model lezen en de voorbeelden herhalen|Cách đọc mô hình và tái hiện ví dụ
+context|The six lines are a modern teaching model. The short names identify the figures. They do not predict outcomes. Line 1 is the lowest and has weight 1. Line 6 has weight 32. No. 63 reads 101010 and has address 21.|Les six traits servent ici de modèle pédagogique moderne. Les noms identifient les figures sans prédire les résultats. Le trait 1, en bas, vaut 1. Le trait 6 vaut 32. Le n° 63 se lit 101010 et son adresse est 21.|De zes lijnen vormen hier een modern lesmodel. De namen duiden de figuren aan en voorspellen geen uitkomst. Lijn 1 onderaan weegt 1. Lijn 6 weegt 32. Nummer 63 leest als 101010 en heeft adres 21.|Sáu hào được dùng trong mô hình minh họa hiện đại. Tên quẻ giúp nhận dạng, không dùng để dự đoán kết quả. Hào 1 ở dưới cùng có trọng số 1. Hào 6 có trọng số 32. Quẻ 63 có mã 101010 và địa chỉ 21.
+rules|Each arrow requires the left step first. Only 11 states follow this preparation order. Flipping lines explores all 64, even inconsistent records. Reversal reads the lines backwards. Complement switches every line.|Chaque flèche impose l’étape de gauche en premier. Seuls 11 états respectent cet ordre. Inverser les traits permet d’explorer les 64 états, même incohérents. Le renversement lit les traits à rebours. Le complément les inverse tous.|Elke pijl vereist eerst de stap links. Slechts 11 toestanden volgen deze volgorde. Via de lijnen kun je alle 64 onderzoeken, ook tegenstrijdige situaties. Omkeren leest de lijnen achterstevoren. Het complement wisselt elke lijn.|Mỗi mũi tên yêu cầu bước bên trái hoàn thành trước. Chỉ 11 trạng thái đúng trình tự này. Có thể đổi hào để thử cả 64 trường hợp. Đảo thứ tự đọc sáu hào theo chiều ngược lại. Đổi âm dương thay tất cả hào liền bằng hào đứt và ngược lại.
+theory|Human-Centered Learning Mechanics (HCLM) compares improvement with commitments set by people. Here L measures task loss, R protected risk and H₂ the binary entropy of a representation. The release probability model uses a separate p. All numbers are illustrative.|Human-Centered Learning Mechanics (HCLM) confronte le gain aux engagements fixés par les personnes responsables. L mesure la perte, R le risque protégé et H₂ l’entropie binaire d’une représentation. La probabilité p de l’exemple de décision est distincte. Les valeurs sont illustratives.|Human-Centered Learning Mechanics (HCLM) toetst verbetering aan grenzen die mensen stellen. L meet taakverlies, R het te begrenzen risico en H₂ de binaire entropie van een representatie. De kans p uit het beslismodel staat hier los van. De cijfers zijn illustratief.|Human-Centered Learning Mechanics (HCLM) đối chiếu mức cải thiện với giới hạn do con người đặt ra. L đo hàm mất mát, R đo rủi ro cần kiểm soát và H₂ là entropy nhị phân của biểu diễn. Xác suất p ở phần quyết định là đại lượng riêng. Các con số chỉ dùng để minh họa.
+catalog|All research labs ↗|Tous les laboratoires ↗|Alle onderzoekslabs ↗|Tất cả lab nghiên cứu ↗
+cite|Cite the book ↗|Citer le livre ↗|Boek citeren ↗|Trích dẫn sách ↗
+code|Source and tests ↗|Code et tests ↗|Broncode en tests ↗|Mã nguồn và kiểm thử ↗
