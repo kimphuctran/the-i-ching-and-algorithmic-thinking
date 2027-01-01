@@ -37,6 +37,10 @@ The historical discussion draws on Chinese texts and Vietnamese thought of the T
 
 In [Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940), I study which changes to a learned representation are feasible under task and risk constraints. In [Task-Relative Intelligence Theory](https://github.com/kimphuctran/task-relative-intelligence), I ask what evidence is sufficient to choose a policy for a particular decision. The [interactive example](https://kimphuctran.github.io/task-relative-intelligence/) compares the mistakes of two inspectors on the same items.
 
+## Project history
+
+My research and teaching in 2016–2023 led me to ask what information a shorter description can lose. In December 2026, I revisited that question through the 64 hexagrams and shared the book and interactive lab so readers can trace each transformation themselves. — Kim Phuc Tran
+
 ## Citation
 
 Tran, K. P. (2026). *The I Ching and Algorithmic Thinking: From Discrete Mathematics and Quantum Physics to the Philosophy of HCLM* (Version 1.0). Author’s manuscript. https://github.com/kimphuctran/the-i-ching-and-algorithmic-thinking
