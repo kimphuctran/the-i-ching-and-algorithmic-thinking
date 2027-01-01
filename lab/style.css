@@ -125,3 +125,4 @@ footer{padding:0 0 30px;flex-wrap:wrap}
 .aims summary{font-size:14px;font-weight:600;color:var(--sea);padding:3px 0;cursor:pointer}
 .aims p{margin-top:5px}
 @media(max-width:800px){.aims{grid-template-columns:1fr;gap:10px;padding:12px 0;margin-bottom:14px}.aims>div+div{padding:0;border:0}.aims dt{margin:0 5px 0 0}.aims dt,.aims dd{display:inline}.aims details{margin-top:3px}}
+.purposeLine{margin:0 0 12px}.purposeLine strong{color:var(--sea);font-size:14px;margin-right:5px}
